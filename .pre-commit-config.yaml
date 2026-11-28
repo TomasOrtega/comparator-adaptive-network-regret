@@ -1,0 +1,14 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.10
+    hooks:
+      - id: ruff
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: chktex
+        name: chktex
+        entry: bash -c 'cd paper && chktex -q main.tex'
+        language: system
+        files: ^paper/.*\.tex$
+        pass_filenames: false

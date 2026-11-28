@@ -1,0 +1,51 @@
+name: Formalization docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  public:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formalization-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formalization
+          build: 'true'
+      - name: Build and check the Blueprint
+        working-directory: formalization
+        run: |
+          lake exe vbp build
+          lake exe vbp check
+          test -s _out/site/html-multi/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: formalization/_out/site/html-multi
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy

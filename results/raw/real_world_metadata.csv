@@ -1,0 +1,5 @@
+dataset,examples,dimension_with_intercept,rounds_per_seed,median_baseline_mae,offline_lad_mae,bipartite_topology,bipartite_construction,bipartite_scale,complete_scale,bipartite_vector_messages,complete_vector_messages
+cadata,20640,9,2064,88354.13125,71283.88866061911,"K5,5",max-load optimal,2.999999999999999,2.8,50,90
+cpusmall,8192,13,819,9.6610107421875,3.7370265910258373,"K5,5",max-load optimal,2.999999999999999,2.8,50,90
+space_ga,3107,7,310,0.15340762629262364,0.0959812760690691,"K5,5",max-load optimal,2.999999999999999,2.8,50,90
+abalone,4177,9,417,2.359109408666507,1.5498657754752503,"K5,5",max-load optimal,2.999999999999999,2.8,50,90

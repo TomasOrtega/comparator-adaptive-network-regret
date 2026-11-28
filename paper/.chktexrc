@@ -1,0 +1,5 @@
+# ChkTeX's default \textcite rule omits biblatex's optional notes.
+WipeArg
+{
+    \textcite:*[][]{}
+}

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying arXiv preprint when using this repository."
+title: "Black-Box Comparator-Adaptive Network Regret"
+type: software
+version: 3.1.0
+date-released: 2026-07-20
+authors:
+  - family-names: "Ortega"
+    given-names: "Tomas"
+    affiliation: "Princeton University"
+license: MIT
+abstract: >-
+  Reproducibility code, tests, generated figures, and LaTeX sources for a
+  black-box graph-total-variation wrapper that transfers bounded-feedback
+  online-linear comparator certificates to decentralized cross-evaluated
+  network regret. KT coin betting is included as a concrete instance, together
+  with exact state-averaging counterexamples and real-data benchmarks.
+preferred-citation:
+  type: unpublished
+  title: "Black-Box Comparator-Adaptive Network Regret"
+  authors:
+    - family-names: "Ortega"
+      given-names: "Tomas"
+      affiliation: "Princeton University"
+      email: "tomas.ortega@princeton.edu"
+    - family-names: "Jafarkhani"
+      given-names: "Hamid"
+      affiliation: "University of California, Irvine"
+  doi: "10.48550/arXiv.2611.31032"
+  url: "https://arxiv.org/abs/2611.31032"
+  notes: "arXiv preprint arXiv:2611.31032"
+  year: 2026
+  month: 11
